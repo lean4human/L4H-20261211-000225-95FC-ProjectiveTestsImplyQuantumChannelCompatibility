@@ -24,6 +24,30 @@
           "value": "猜想询问，对任意一对输出基的测量都存在联合测量，是否足以保证存在一个具有指定边缘的联合量子信道。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one and coincident bases or channels are admitted. System dimension zero is excluded. Ancillary size zero adds only the automatic positivity condition for the empty matrix.",
+        "correspondence": {
+          "conclusion": "There exists a completely positive trace-preserving channel into the tensor product of the two outputs. Its partial trace over the second factor gives the first channel, and its partial trace over the first factor gives the second, on every input matrix.",
+          "correspondence": "Unitary matrices represent all ordered orthonormal bases by their columns. The entrywise amplification is the channel tensored with the identity. Nondegeneracy of the trace pairing identifies each Hermitian adjoint image uniquely, and product indices implement the joint outcome and output spaces.",
+          "definitions": "Section 3 defines completely positive trace-preserving channels and their Hilbert–Schmidt adjoints. Definition 3.1 gives the partial-trace condition, and Section 4 and Definition 4.1 give positive normalized measurements and their joint marginals.",
+          "hypotheses": "Choose a positive finite dimension and two complex linear channels on its full matrix algebra. For each independently chosen pair of ordered orthonormal bases, the two adjoint images must be the marginals of a joint measurement.",
+          "reviewer": "site-review-VzhgeRBI1qml6hsA9-WGtk3q0NUGFlG-kqm5Hc7khi8",
+          "scope": "The Lean proposition states the two-channel implication itself. Lemma 4.5 proves the reverse implication. The generalized tuple wording and the open extension of the Schur-channel criterion have separate scope. The later Trureturing result refutes the registered proposition.",
+          "source_statement": "On page 7 of arXiv version 1, Conjecture 4.6 by Qing-Hua Zhang and Ion Nechita asks whether compatible induced measurements for every pair of orthonormal bases imply compatibility of the two quantum channels."
+        },
+        "dependencies": "The target uses Mathlib finite matrices, complex linear maps, positive semidefiniteness, trace, finite sums and unitaries. Matrix units implement the amplification, and neither the Fisher-information criterion nor the later refutation is required to state the target.",
+        "domains": "Dimensions are positive natural numbers. Inputs and individual outputs are full complex matrix algebras of that same dimension. All finite ancillary sizes are used for complete positivity, and joint outputs are matrices indexed by a pair of output indices.",
+        "evidence": {
+          "audit_sha256": "d9011284b514f9bca1ad654cbe1e966c6d8468c78c9169481ffbae52d679aee4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f2cb65ab08607e6d4f35a13c06f240ee2d711ec2488e6041fcb2cd9cbbdf2480"
+        },
+        "nonvacuity": "The unitary identity gives a basis in every allowed dimension, and completely depolarizing channels provide examples of compatible channels that satisfy the tests, including the dimension-one case. The fixed Trureturing qubit example satisfies the full antecedent and violates the conclusion.",
+        "preparer": "site-publication-915933948f8a6056e39886df51a2ecde75f99b2d",
+        "reviewer": "site-review-VzhgeRBI1qml6hsA9-WGtk3q0NUGFlG-kqm5Hc7khi8",
+        "source_sha256": "f2dcadb7f65eec3a5f8dd9b9b19abbff0eefa0d71e594981f2c655399048c9e9",
+        "target_digest": "730204f6f6102595542cdd18d82dd5882df2b50b0a6229fa85ccbb6d90ace3eb"
+      },
       "source": {
         "authors": [
           "Qing-Hua Zhang",
@@ -35,7 +59,7 @@
         "revision": "915933948f8a6056e39886df51a2ecde75f99b2d",
         "sha256": "f2dcadb7f65eec3a5f8dd9b9b19abbff0eefa0d71e594981f2c655399048c9e9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "730204f6f6102595542cdd18d82dd5882df2b50b0a6229fa85ccbb6d90ace3eb"
     }
   }
