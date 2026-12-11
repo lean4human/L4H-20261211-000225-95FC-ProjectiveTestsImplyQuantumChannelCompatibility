@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive dimensions include dimension one, and the two universally quantified channels may coincide.",
+      "clause": "dimension-and-channel-pair",
+      "conclusion": "At each permitted dimension and for each channel pair, the implication goes from the basis tests to existence of a joint channel.",
+      "definitions": "Matrices on the same finite index set model the full complex operator algebra on the input and on each separate output.",
+      "dependencies": "The type of each map uses complex linear maps between finite matrix spaces and the local channel predicate.",
+      "hypotheses": "The two independent channel premises require the trace-preserving and complete-positivity predicates for both maps.",
+      "nonvacuity": "The full matrix algebra and channel domain exist in every admitted dimension, as witnessed by the identity channel.",
+      "quantifiers": "The natural dimension is universally quantified with a strictly positive guard, followed by all ordered pairs of linear maps in that dimension.",
+      "scope_and_credit": "This is the equal-dimension two-channel scope of Zhang and Nechita’s Conjecture 4.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-size ancilla gives the empty positive matrix, so allowing that size in Lean leaves the positive-ancilla definition unchanged.",
+      "clause": "complete-positivity-and-trace",
+      "conclusion": "The same channel definition governs the joint output map, whose output index set is the Cartesian product.",
+      "definitions": "The sum over pairs of matrix-unit indices applies the map to the system unit and the identity to the ancilla unit. Exchanging the two tensor factors amounts to unitary reindexing.",
+      "dependencies": "The finite matrix basis expansion, positivity predicate and trace are supplied by Mathlib.",
+      "hypotheses": "Each contracted map is complex linear. Complete positivity and trace preservation are both required of each given map.",
+      "nonvacuity": "For example the identity is trace preserving and its every finite amplification is the identity.",
+      "quantifiers": "Trace preservation is required on every matrix, and preservation of positivity is required for every positive semidefinite matrix at each finite ancillary size.",
+      "scope_and_credit": "This is the Schrödinger-picture channel convention in Section 3 of Zhang and Nechita’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the only column yields the identity projector, and phase choices of any unitary columns leave their projectors unchanged.",
+      "clause": "basis-projectors-and-adjoint-images",
+      "conclusion": "The trace pairing is nondegenerate on all matrices and determines each image effect uniquely. The target therefore tests the specified adjoint images.",
+      "definitions": "A unitary column times its conjugate transpose gives the rank-one orthogonal projector. Positivity makes the channels Hermiticity preserving, so the trace identity also describes the Hilbert–Schmidt adjoint at these projectors.",
+      "dependencies": "This uses finite unitaries, entrywise complex conjugation, the outer product and trace pairing. It requires no chosen Kraus representation.",
+      "hypotheses": "Each basis is orthonormal and spans the full output, so each column is a unit vector and provides one projective effect.",
+      "nonvacuity": "The identity unitary yields the computational basis, and the adjoint of a trace-preserving positive map supplies a normalized positive measurement on any basis.",
+      "quantifiers": "The unitary column is selected for each outcome, and the trace equality is imposed for every input matrix at each outcome.",
+      "scope_and_credit": "Section 3 defines the Hilbert–Schmidt adjoint, and the projectors to which it is applied are those in Conjecture 4.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantification permits the same basis twice as well as any two different bases, with the singleton basis included in dimension one.",
+      "clause": "all-basis-pairs",
+      "conclusion": "Once this premise holds for the given channel pair, the target asks for a single joint channel for that pair.",
+      "definitions": "Each unitary is an ordered orthonormal basis by its columns, and the outcome sets consist of all column indices.",
+      "dependencies": "The normalized positive effects, trace pairing and finite outcome sums implement the premise using the previously defined local predicates.",
+      "hypotheses": "The premise demands compatibility of the adjoint-image measurements for every pair of bases. Each pair can have its own parent measurement.",
+      "nonvacuity": "The antecedent is realizable. The fixed companion counterexample proves it for arbitrary two qubit bases using the same channel twice.",
+      "quantifiers": "The two unitaries are chosen independently and universally. The marginal families and a joint measurement are supplied inside each such choice.",
+      "scope_and_credit": "The universal basis-test premise comes from Conjecture 4.6. Lemma 4.5 starts from channel compatibility and proves these tests.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton outcome sets are covered by the same finite sums and positivity checks. The definition also covers equal marginal families.",
+      "clause": "joint-measurement-marginals",
+      "conclusion": "Summing over the second outcome recovers the first effect. Summing over the first outcome recovers the second effect.",
+      "definitions": "A POVM has positive semidefinite effects whose sum is the identity. The local predicate applies to both marginal families and to all effects on the joint outcome set.",
+      "dependencies": "The positive semidefinite order on complex matrices and the finite sums implement Definition 4.1.",
+      "hypotheses": "The joint witness has the product outcome set, with no condition tying its choices for different pairs of bases.",
+      "nonvacuity": "For two equal projective measurements a parent places their effects on the matching outcomes and zero elsewhere.",
+      "quantifiers": "There is a joint measurement for each pair of given marginal measurements, with a row equation for every first outcome and a column equation for every second outcome.",
+      "scope_and_credit": "Zhang and Nechita use the standard joint-measurement definition in Definition 4.1, following their channel compatibility definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical channels are allowed, and in dimension one the product output is again a one-dimensional matrix algebra.",
+      "clause": "joint-channel-marginals",
+      "conclusion": "The sum over repeated second-factor indices is the first channel output. The sum over repeated first-factor indices is the second channel output.",
+      "definitions": "Matrices on the product output index set model operators on the tensor product. The two entrywise sums implement the two partial traces.",
+      "dependencies": "The conclusion uses the same channel predicate and finite matrix-entry sums. Its statement is independent of the later disproof.",
+      "hypotheses": "The joint map must be complex linear, completely positive and trace preserving with the same input as both given channels.",
+      "nonvacuity": "The existence condition can be met, for example by the tensor product of fixed output states multiplied by the input trace.",
+      "quantifiers": "One joint map is chosen for the fixed channel pair, and both marginal identities are universally quantified over all input matrices.",
+      "scope_and_credit": "Definition 3.1 is the existential conclusion of Conjecture 4.6. Trureturing supplies a later disproof of that full implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f2cb65ab08607e6d4f35a13c06f240ee2d711ec2488e6041fcb2cd9cbbdf2480",
+  "repository": "lean4human/L4H-20261211-000225-95FC-ProjectiveTestsImplyQuantumChannelCompatibility",
+  "reviewer_operation": "site-review-VzhgeRBI1qml6hsA9-WGtk3q0NUGFlG-kqm5Hc7khi8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the complete Conjecture 4.6 and its opening paragraph with the frozen manuscript and Lean target, using Section 3 and Definitions 3.1 and 4.1 for the terminology. The six anchors cover both channels, the positive dimension, complete positivity and trace preservation, all basis choices and the uniquely specified adjoint effects, the joint measurement condition, and both partial traces of the joint channel on all inputs. These are the complete hypotheses and conclusion of the two-channel reciprocal implication asked by Qing-Hua Zhang and Ion Nechita.",
+  "source_digest": "f2dcadb7f65eec3a5f8dd9b9b19abbff0eefa0d71e594981f2c655399048c9e9",
+  "target_id": "proposition"
+}
