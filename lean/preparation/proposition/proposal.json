@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 1$ and let $\\Phi,\\Psi\\colon M_d(\\mathbb C)\\to M_d(\\mathbb C)$ be quantum channels.",
+      "id": "dimension-and-channel-pair",
+      "lean_fragment": "  ∀ (d : ℕ), 0 < d →\n    let isPOVM (outcomes : Type) [Fintype outcomes]\n        (M : outcomes → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n      (∀ i, (M i).PosSemidef) ∧ (∑ i, M i) = 1\n    let projector (U : Matrix.unitaryGroup (Fin d) ℂ) (i : Fin d) :\n        Matrix (Fin d) (Fin d) ℂ :=\n      Matrix.vecMulVec (fun a => U.val a i) (star (fun a => U.val a i))\n    let isAdjointImage (f : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ)\n        (U : Matrix.unitaryGroup (Fin d) ℂ) (M : Fin d → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n      ∀ i X, (M i * X).trace = (projector U i * f X).trace\n    ∀ (φ ψ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ),\n      isChannel d (Fin d) φ → isChannel d (Fin d) ψ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A channel is a complex-linear map that preserves the trace and is completely positive, meaning that each of its finite tensor amplifications by an identity map takes positive semidefinite matrices to positive semidefinite matrices.",
+      "id": "complete-positivity-and-trace",
+      "lean_fragment": "  let isChannel (d : ℕ) (output : Type) [Fintype output]\n      (f : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix output output ℂ) : Prop :=\n    (∀ (k : ℕ) (X : Matrix (Fin d × Fin k) (Fin d × Fin k) ℂ), X.PosSemidef →\n      (Matrix.of fun (p q : output × Fin k) =>\n        ∑ i : Fin d, ∑ j : Fin d, ∑ r : Fin k, ∑ s : Fin k,\n          f (Matrix.single i j 1) p.1 q.1 *\n            (Matrix.single r s (1 : ℂ)) p.2 q.2 * X (i, r) (j, s)).PosSemidef) ∧\n      (∀ X, (f X).trace = X.trace)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The superscript $*$ on a channel denotes its Hilbert–Schmidt adjoint. The operator $|v\\rangle\\langle v|$ is the orthogonal projector onto a unit vector $v$.",
+      "id": "basis-projectors-and-adjoint-images",
+      "lean_fragment": "    let projector (U : Matrix.unitaryGroup (Fin d) ℂ) (i : Fin d) :\n        Matrix (Fin d) (Fin d) ℂ :=\n      Matrix.vecMulVec (fun a => U.val a i) (star (fun a => U.val a i))\n    let isAdjointImage (f : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ)\n        (U : Matrix.unitaryGroup (Fin d) ℂ) (M : Fin d → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n      ∀ i X, (M i * X).trace = (projector U i * f X).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that for every pair of orthonormal bases $\\mathbf e=(e_i)_{i=1}^{d}$ and $\\mathbf f=(f_j)_{j=1}^{d}$ of $\\mathbb C^d$, the two POVMs\n$$\n\\bigl(\\Phi^*(|e_i\\rangle\\langle e_i|)\\bigr)_{i=1}^{d}\n\\qquad\\text{and}\\qquad\n\\bigl(\\Psi^*(|f_j\\rangle\\langle f_j|)\\bigr)_{j=1}^{d}\n$$\nare compatible.",
+      "id": "all-basis-pairs",
+      "lean_fragment": "      (∀ U V : Matrix.unitaryGroup (Fin d) ℂ,\n        ∃ A B : Fin d → Matrix (Fin d) (Fin d) ℂ,\n          isAdjointImage φ U A ∧ isAdjointImage ψ V B ∧\n          isPOVM (Fin d) A ∧ isPOVM (Fin d) B ∧\n          ∃ G : Fin d × Fin d → Matrix (Fin d) (Fin d) ℂ,\n            isPOVM (Fin d × Fin d) G ∧\n            (∀ i, (∑ j, G (i, j)) = A i) ∧\n            (∀ j, (∑ i, G (i, j)) = B j)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A POVM is a finite family of positive semidefinite matrices summing to $I_d$. Two POVMs $(A_i)_i$ and $(B_j)_j$ are compatible if there is a POVM $(G_{ij})_{i,j}$ with $\\sum_j G_{ij}=A_i$ for every $i$ and $\\sum_i G_{ij}=B_j$ for every $j$.",
+      "id": "joint-measurement-marginals",
+      "lean_fragment": "          isPOVM (Fin d) A ∧ isPOVM (Fin d) B ∧\n          ∃ G : Fin d × Fin d → Matrix (Fin d) (Fin d) ℂ,\n            isPOVM (Fin d × Fin d) G ∧\n            (∀ i, (∑ j, G (i, j)) = A i) ∧\n            (∀ j, (∑ i, G (i, j)) = B j)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two channels $\\Phi$ and $\\Psi$ are compatible if there is a joint channel $\\Lambda\\colon M_d(\\mathbb C)\\to M_d(\\mathbb C)\\otimes M_d(\\mathbb C)$ such that\n$$\n\\operatorname{Tr}_2\\bigl(\\Lambda(X)\\bigr)=\\Phi(X),\\qquad\n\\operatorname{Tr}_1\\bigl(\\Lambda(X)\\bigr)=\\Psi(X)\n\\quad\\text{for every }X\\in M_d(\\mathbb C).\n$$\nThe subscript on each partial trace specifies the output factor being traced out.",
+      "id": "joint-channel-marginals",
+      "lean_fragment": "      ∃ J : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,\n        isChannel d (Fin d × Fin d) J ∧\n        (∀ X, (fun a c => ∑ b : Fin d, J X (a, b) (c, b)) = φ X) ∧\n        (∀ X, (fun b e => ∑ a : Fin d, J X (a, b) (a, e)) = ψ X)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-915933948f8a6056e39886df51a2ecde75f99b2d",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses the original two-channel implication in every positive finite dimension. The later Trureturing counterexample uses two copies of a qubit depolarizing channel with identity weight seven tenths.",
+      "credit": "Qing-Hua Zhang and Ion Nechita proposed the implication in Conjecture 4.6 and proved its reverse in Lemma 4.5. The subsequent formal refutation is credited to Trureturing.",
+      "motivation": "A basis measurement converts a channel output into classical data. The conjecture asks whether joint measurability for every pair of such tests guarantees one joint quantum output.",
+      "statement": "Let $d\\ge 1$ and let $\\Phi,\\Psi\\colon M_d(\\mathbb C)\\to M_d(\\mathbb C)$ be quantum channels. Suppose that for every pair of orthonormal bases $\\mathbf e=(e_i)_{i=1}^{d}$ and $\\mathbf f=(f_j)_{j=1}^{d}$ of $\\mathbb C^d$, the two POVMs\n$$\n\\bigl(\\Phi^*(|e_i\\rangle\\langle e_i|)\\bigr)_{i=1}^{d}\n\\qquad\\text{and}\\qquad\n\\bigl(\\Psi^*(|f_j\\rangle\\langle f_j|)\\bigr)_{j=1}^{d}\n$$\nare compatible. Zhang and Nechita conjectured that $\\Phi$ and $\\Psi$ are then compatible for every such pair of channels in every dimension. Does the implication hold?",
+      "title": "Do compatible projective tests imply compatible quantum channels?"
+    },
+    "zh": {
+      "contribution": "形式化陈述覆盖每个正的有限维数，保留原文对两条信道提出的蕴含。Trureturing 的后续否证取同一量子比特去极化信道的两个副本，其恒等分量权重为十分之七。",
+      "credit": "Qing-Hua Zhang 与 Ion Nechita 在猜想 4.6 提出这项蕴含，在引理 4.5 证明其逆向。后续形式化否证归于 Trureturing。",
+      "motivation": "对信道输出作基测量可以得到经典结果。原猜想询问，每一对这样的测量都可联合实施，是否足以保证存在一个有指定边缘信道的联合量子信道。",
+      "statement": "设 $d\\ge 1$，且 $\\Phi,\\Psi\\colon M_d(\\mathbb C)\\to M_d(\\mathbb C)$ 为量子信道。假设对 $\\mathbb C^d$ 的任意两组标准正交基 $\\mathbf e=(e_i)_{i=1}^{d}$ 和 $\\mathbf f=(f_j)_{j=1}^{d}$，下面两个正算子值测度（POVM）相容\n$$\n\\bigl(\\Phi^*(|e_i\\rangle\\langle e_i|)\\bigr)_{i=1}^{d}\n\\qquad\\text{与}\\qquad\n\\bigl(\\Psi^*(|f_j\\rangle\\langle f_j|)\\bigr)_{j=1}^{d}.\n$$\nZhang 和 Nechita 猜想，在每个维数下，满足这一假设的任意一对信道 $\\Phi$ 和 $\\Psi$ 都相容。这个蕴含成立吗？",
+      "title": "投影测量检验相容是否蕴含量子信道相容？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-000225-95FC-ProjectiveTestsImplyQuantumChannelCompatibility",
+  "review_scope": {
+    "boundary_cases": "Dimension one and coincident bases or channels are admitted. System dimension zero is excluded. Ancillary size zero adds only the automatic positivity condition for the empty matrix.",
+    "correspondence": {
+      "conclusion": "There exists a completely positive trace-preserving channel into the tensor product of the two outputs. Its partial trace over the second factor gives the first channel, and its partial trace over the first factor gives the second, on every input matrix.",
+      "correspondence": "Unitary matrices represent all ordered orthonormal bases by their columns. The entrywise amplification is the channel tensored with the identity. Nondegeneracy of the trace pairing identifies each Hermitian adjoint image uniquely, and product indices implement the joint outcome and output spaces.",
+      "definitions": "Section 3 defines completely positive trace-preserving channels and their Hilbert–Schmidt adjoints. Definition 3.1 gives the partial-trace condition, and Section 4 and Definition 4.1 give positive normalized measurements and their joint marginals.",
+      "hypotheses": "Choose a positive finite dimension and two complex linear channels on its full matrix algebra. For each independently chosen pair of ordered orthonormal bases, the two adjoint images must be the marginals of a joint measurement.",
+      "reviewer": "site-review-VzhgeRBI1qml6hsA9-WGtk3q0NUGFlG-kqm5Hc7khi8",
+      "scope": "The Lean proposition states the two-channel implication itself. Lemma 4.5 proves the reverse implication. The generalized tuple wording and the open extension of the Schur-channel criterion have separate scope. The later Trureturing result refutes the registered proposition.",
+      "source_statement": "On page 7 of arXiv version 1, Conjecture 4.6 by Qing-Hua Zhang and Ion Nechita asks whether compatible induced measurements for every pair of orthonormal bases imply compatibility of the two quantum channels."
+    },
+    "dependencies": "The target uses Mathlib finite matrices, complex linear maps, positive semidefiniteness, trace, finite sums and unitaries. Matrix units implement the amplification, and neither the Fisher-information criterion nor the later refutation is required to state the target.",
+    "domains": "Dimensions are positive natural numbers. Inputs and individual outputs are full complex matrix algebras of that same dimension. All finite ancillary sizes are used for complete positivity, and joint outputs are matrices indexed by a pair of output indices.",
+    "nonvacuity": "The unitary identity gives a basis in every allowed dimension, and completely depolarizing channels provide examples of compatible channels that satisfy the tests, including the dimension-one case. The fixed Trureturing qubit example satisfies the full antecedent and violates the conclusion.",
+    "preparer": "site-publication-915933948f8a6056e39886df51a2ecde75f99b2d",
+    "reviewer": "site-review-VzhgeRBI1qml6hsA9-WGtk3q0NUGFlG-kqm5Hc7khi8",
+    "source_sha256": "f2dcadb7f65eec3a5f8dd9b9b19abbff0eefa0d71e594981f2c655399048c9e9",
+    "target_digest": "730204f6f6102595542cdd18d82dd5882df2b50b0a6229fa85ccbb6d90ace3eb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Qing-Hua Zhang",
+      "Ion Nechita"
+    ],
+    "locator": "arXiv:2204.09963v1, Section 4, Conjecture 4.6, page 7, immediately after Lemma 4.5.",
+    "path": "README.md",
+    "prior_credit": "Qing-Hua Zhang and Ion Nechita posed the conjecture in 2022. Their Lemma 4.5 establishes that compatible channels give compatible projective tests. Trureturing supplies a depolarizing qubit counterexample to the proposed converse.",
+    "revision": "915933948f8a6056e39886df51a2ecde75f99b2d",
+    "sha256": "f2dcadb7f65eec3a5f8dd9b9b19abbff0eefa0d71e594981f2c655399048c9e9"
+  },
+  "source_digest": "f2dcadb7f65eec3a5f8dd9b9b19abbff0eefa0d71e594981f2c655399048c9e9",
+  "sources": {
+    "README.md": {
+      "sha256": "f2dcadb7f65eec3a5f8dd9b9b19abbff0eefa0d71e594981f2c655399048c9e9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  let isChannel (d : ℕ) (output : Type) [Fintype output]\n      (f : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix output output ℂ) : Prop :=\n    (∀ (k : ℕ) (X : Matrix (Fin d × Fin k) (Fin d × Fin k) ℂ), X.PosSemidef →\n      (Matrix.of fun (p q : output × Fin k) =>\n        ∑ i : Fin d, ∑ j : Fin d, ∑ r : Fin k, ∑ s : Fin k,\n          f (Matrix.single i j 1) p.1 q.1 *\n            (Matrix.single r s (1 : ℂ)) p.2 q.2 * X (i, r) (j, s)).PosSemidef) ∧\n      (∀ X, (f X).trace = X.trace)\n  ∀ (d : ℕ), 0 < d →\n    let isPOVM (outcomes : Type) [Fintype outcomes]\n        (M : outcomes → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n      (∀ i, (M i).PosSemidef) ∧ (∑ i, M i) = 1\n    let projector (U : Matrix.unitaryGroup (Fin d) ℂ) (i : Fin d) :\n        Matrix (Fin d) (Fin d) ℂ :=\n      Matrix.vecMulVec (fun a => U.val a i) (star (fun a => U.val a i))\n    let isAdjointImage (f : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ)\n        (U : Matrix.unitaryGroup (Fin d) ℂ) (M : Fin d → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n      ∀ i X, (M i * X).trace = (projector U i * f X).trace\n    ∀ (φ ψ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ),\n      isChannel d (Fin d) φ → isChannel d (Fin d) ψ →\n      (∀ U V : Matrix.unitaryGroup (Fin d) ℂ,\n        ∃ A B : Fin d → Matrix (Fin d) (Fin d) ℂ,\n          isAdjointImage φ U A ∧ isAdjointImage ψ V B ∧\n          isPOVM (Fin d) A ∧ isPOVM (Fin d) B ∧\n          ∃ G : Fin d × Fin d → Matrix (Fin d) (Fin d) ℂ,\n            isPOVM (Fin d × Fin d) G ∧\n            (∀ i, (∑ j, G (i, j)) = A i) ∧\n            (∀ j, (∑ i, G (i, j)) = B j)) →\n      ∃ J : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,\n        isChannel d (Fin d × Fin d) J ∧\n        (∀ X, (fun a c => ∑ b : Fin d, J X (a, b) (c, b)) = φ X) ∧\n        (∀ X, (fun b e => ∑ a : Fin d, J X (a, b) (a, e)) = ψ X)\n",
+    "state": "preparing",
+    "target_digest": "730204f6f6102595542cdd18d82dd5882df2b50b0a6229fa85ccbb6d90ace3eb"
+  },
+  "target_id": "proposition"
+}
