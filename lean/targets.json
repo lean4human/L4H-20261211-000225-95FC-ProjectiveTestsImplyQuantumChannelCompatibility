@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-000225-95FC-ProjectiveTestsImplyQuantumChannelCompatibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d\\ge 1$ and let $\\Phi,\\Psi\\colon M_d(\\mathbb C)\\to M_d(\\mathbb C)$ be quantum channels. Suppose that for every pair of orthonormal bases $\\mathbf e=(e_i)_{i=1}^{d}$ and $\\mathbf f=(f_j)_{j=1}^{d}$ of $\\mathbb C^d$, the two POVMs\n$$\n\\bigl(\\Phi^*(|e_i\\rangle\\langle e_i|)\\bigr)_{i=1}^{d}\n\\qquad\\text{and}\\qquad\n\\bigl(\\Psi^*(|f_j\\rangle\\langle f_j|)\\bigr)_{j=1}^{d}\n$$\nare compatible. Zhang and Nechita conjectured that $\\Phi$ and $\\Psi$ are then compatible for every such pair of channels in every dimension. Does the implication hold?",
+          "title": "Do compatible projective tests imply compatible quantum channels?",
+          "value": "The conjecture asks whether joint measurability for every pair of output-basis tests is sufficient to guarantee one joint channel with the prescribed marginals."
+        },
+        "zh": {
+          "statement": "设 $d\\ge 1$，且 $\\Phi,\\Psi\\colon M_d(\\mathbb C)\\to M_d(\\mathbb C)$ 为量子信道。假设对 $\\mathbb C^d$ 的任意两组标准正交基 $\\mathbf e=(e_i)_{i=1}^{d}$ 和 $\\mathbf f=(f_j)_{j=1}^{d}$，下面两个正算子值测度（POVM）相容\n$$\n\\bigl(\\Phi^*(|e_i\\rangle\\langle e_i|)\\bigr)_{i=1}^{d}\n\\qquad\\text{与}\\qquad\n\\bigl(\\Psi^*(|f_j\\rangle\\langle f_j|)\\bigr)_{j=1}^{d}.\n$$\nZhang 和 Nechita 猜想，在每个维数下，满足这一假设的任意一对信道 $\\Phi$ 和 $\\Psi$ 都相容。这个蕴含成立吗？",
+          "title": "投影测量检验相容是否蕴含量子信道相容？",
+          "value": "猜想询问，对任意一对输出基的测量都存在联合测量，是否足以保证存在一个具有指定边缘的联合量子信道。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Qing-Hua Zhang",
+          "Ion Nechita"
+        ],
+        "locator": "arXiv:2204.09963v1, Section 4, Conjecture 4.6, page 7, immediately after Lemma 4.5.",
+        "path": "README.md",
+        "prior_credit": "Qing-Hua Zhang and Ion Nechita posed the conjecture in 2022. Their Lemma 4.5 establishes that compatible channels give compatible projective tests. Trureturing supplies a depolarizing qubit counterexample to the proposed converse.",
+        "revision": "915933948f8a6056e39886df51a2ecde75f99b2d",
+        "sha256": "f2dcadb7f65eec3a5f8dd9b9b19abbff0eefa0d71e594981f2c655399048c9e9"
+      },
+      "state": "preparing",
+      "target_digest": "730204f6f6102595542cdd18d82dd5882df2b50b0a6229fa85ccbb6d90ace3eb"
+    }
+  }
 }
